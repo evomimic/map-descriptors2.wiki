@@ -7,8 +7,8 @@ pub struct RelationshipDescriptor {
      header: TypeHeader, // the type_name property within the header serves as the name for the relationship
      source_holon_type: HolonReference, // reference to the Source Holon Type
      target_holon_type: HolonReference, // reference to the Target Holon Type
-     forward_direction: RelationshipRole, // from-source-to-target
-     inverse_direction: RelationshipRole, // from-target-to-source
+     forward_role: RelationshipRole, // from-source-to-target
+     inverse_role: RelationshipRole, // from-target-to-source
 }
 
 ```
