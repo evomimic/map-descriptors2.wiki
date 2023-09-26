@@ -24,7 +24,6 @@ pub struct RelationshipRole { // describes one direction of its parent relations
      min_to_cardinality: Integer, //
      max_to_cardinality: Integer,
      deletion_semantic: DeletionSemantic,
-     to_data_type: ToDataType,
      offered_access_paths: Option<BTreeMap<String,AccessPathMap>>, // 
      affinity: Integer, // how strong is the affinity of the from_holon to the to_holon (affects embedding)
 
@@ -57,19 +56,6 @@ Those familiar with UML may be accustomed to using the terms, _Composition_, _Ag
 - Aggregation, `min_to_cardinality` >=0, `deletion_semantic` = Propagate | Block
 - Association, `min_to_cardinality` >=0, `deletion_semantic` = Allow
 
-
-// The result of navigating a role whose `max_to_cardinality` is greater than 1, is a collection. The roles to_data_type specifies what collection type should be used.
-
-```
-//pub enum ToDataType {
-//     DirectReference, // only applies to relationships whose to_cardinality = 0 or 1
-//     Set, // un-ordered, duplicates allowed
-//     Map, // a.k.a., Dictionary, <Key,Value> pairs.
-//     List, // a.k.a., a Vector or array
-//     
-//}
-
-```
 
 ### Access Paths
 
