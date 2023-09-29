@@ -1,5 +1,6 @@
-## MAP Property Descriptors  
+# MAP Property Descriptors  
 
+## Shared or Dedicated Property Descriptors
 It makes sense for at least some, but certainly not all, property type descriptors to be shared across holon types. Independent descriptors need to be independently identifiable and stored. However, to avoid the need for client to make multiple requests to build a complete set of `descriptors` for a HolonDescriptor, the server should always return complete descriptors.
 
 ### Proposed solution (Long Term):
