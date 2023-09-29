@@ -2,6 +2,9 @@
 
 ## Property Descriptors Data Model
 
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/68fc9ae9-d23b-44f4-a6b0-a38b899fa0ed)
+
+
 
 
 ## Shared or Dedicated Property Descriptors
