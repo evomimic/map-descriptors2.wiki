@@ -9,9 +9,13 @@ This component of the MAP defines the meta-schema for all of the information tha
 
 ## Namespaces and TypeHeader
 
-All MAP Descriptors include a `TypeHeader`:
+All MAP Descriptors include a `TypeHeader`.
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/90eca4ce-749e-4ef2-b025-9caa0603f72e)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/391a0a53-47df-441a-af3a-97cde45dd539)
+
+The TypeHeader defines some common fields for all TypeDescriptors
+
+Eventually, MAP will support the concept of both internal (to the MAP) and external Namespaces as a way of supporting open-ended schema definition. The MAP Meta-schema 
 
 The type_names must be unique within a Namespace.
 
