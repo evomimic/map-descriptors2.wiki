@@ -3,7 +3,9 @@
 
 ## HolonDescriptors
 
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/3a182e6d-5104-40a9-b1ec-680837ffa30c)
 
+Like all MAP Descriptors, HolonDescriptors include a TypeHeader. They also include a PropertyDescriptorMap that specifies the set of properties provided by this Holon Type. See 
 
 ## Holon References
 
@@ -17,16 +19,16 @@ The simplest way may be with a `HolonReference` type that simply contains the `A
 
 ```
 pub struct HolonReference {
-     id: ActionHash,
+     id: EntryHash,
 }
 ```
-But `ActionHash` is only intelligible as an identifier within a DHT. So if a reference is simply an `ActionHash`, we can only reference types defined in the same DHT as the referrer.
+But `EntryHash` is only intelligible as an identifier within a DHT. So if a reference is simply an `EntryHash`, we can only reference types defined in the same DHT as the referrer.
 
 #### Reference as Id + NameSpaceId
 
 ```
 pub struct HolonReference {
-     id: ActionHash,
+     id: EntryHash,
      namespace: NamespaceId,
 }
 ```
@@ -47,7 +49,7 @@ It may make sense to store the `EntryId` as part of the `HolonReference` type an
 
 ```
 pub struct HolonReference {
-     id: ActionHash,
+     id: EntryHash,
      namespace: NamespaceId,
      tid: ActionHash, // the ActionHash of the original version of this Type 
      version_update_policy: VersionUpdatePolicy,
