@@ -1,4 +1,5 @@
 [MAP Descriptors](https://github.com/evomimic/map-descriptors2/wiki/Home)
+* [MAP Descriptor Namespaces and TypeHeader](https://github.com/evomimic/map-descriptors2/wiki/MAP-Descriptor-Namespaces-and-TypeHeader)
 * [MAP Holon Descriptors](https://github.com/evomimic/map-descriptors2/wiki/MAP-Holon-Descriptors)
 * [MAP Property Descriptors](https://github.com/evomimic/map-descriptors2/wiki/MAP-Property-Descriptors)
 * [MAP Relationship Descriptors](https://github.com/evomimic/map-descriptors2/wiki/MAP-Relationship-Descriptors)
