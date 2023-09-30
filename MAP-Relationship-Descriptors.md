@@ -60,25 +60,4 @@ Those familiar with UML may be accustomed to using the terms, _Composition_, _Ag
 - Association, `min_to_cardinality` >=0, `deletion_semantic` = Allow
 
 
-### Access Paths
 
-An _access path_ is somewhat analogous to an index in a traditional database. It provides a means to optimize the performance of certain queries that require sorted, paginated, and/or filtered results.   
-```
-pub struct AccessPathMap {
-    path_specs: BTreeMap<String, BTreeMap<String,AccessPathSpec>>, // the access_path_name is the Key for this map
-    
-}
-
-pub struct AccessPathSpec {
-    property_name_list: Vec<String>,
-}
-
-```  
-
-Each access path is identified by a unique name. This name is used as the Key in the AccessPathMap for a role. The access_path_name must be unique within that role.
-
-Each `AccessPathSpec` specifies a list of property_names defined on the to-holon-type that should be populated in the SmartLinks created for that access path. By including values for those properties in the SmartLink, the _MAP Query Engine_ can filter and sort SmartLinks without having to retrieve the "to-holon" for each link.
-
-
-
-NOTE: we probably want to update the definition of HolonReference to include a HolonType property. This will allow (run-time) type-checking. For example, requests to add a Holon as the target for a HolonReference can check that the type of the Holon matches the intended target type specified in the HolonReference.
