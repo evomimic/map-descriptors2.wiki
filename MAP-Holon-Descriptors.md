@@ -13,16 +13,16 @@ The need to express references to another object arises in multiple guises withi
 
 How should we represent such references?
 
-## Reference as EntryHash:
+## Reference as ActionHash:
 
 The simplest way may be with a `HolonReference` type that simply contains the `ActionHash` for the latest action performed on the desired `PropertyDescriptor` holon.
 
 ```
 pub struct HolonReference {
-     id: EntryHash,
+     id: ActionHash,
 }
 ```
-But `EntryHash` is only intelligible as an identifier within a DHT. So if a reference is simply an `EntryHash`, we can only reference types defined in the same DHT as the referrer.
+But `ActionHash` is only intelligible as an identifier within a DHT. So if a reference is simply an `EntryHash`, we can only reference types defined in the same DHT as the referrer.
 
 #### Reference as Id + NameSpaceId
 
