@@ -6,9 +6,7 @@ This component of the MAP defines the meta-schema for all of the information tha
 
 The MAP Descriptors component is outlined in RED in the following diagram.
   
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/a0ec6294-6660-431e-8c85-4a7a70d8df54)
-
-
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/c0ea96ab-6406-4c52-b530-a2caf2db0ff7)
 
 MAP Descriptors provides the following descriptor types:  
 * [MAP Namespaces and TypeHeader](#namespaces-and-typeheader)
