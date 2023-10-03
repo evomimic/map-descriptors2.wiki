@@ -1,4 +1,4 @@
-# MAP Descriptors Home
+## MAP Descriptors Home
 
 This component of the MAP defines the meta-schema for all of the information that is stored in the MAP. 
 
