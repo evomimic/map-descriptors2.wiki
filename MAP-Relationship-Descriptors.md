@@ -2,7 +2,7 @@
 
 _RelationshipDescriptors_ describe bi-directional relationships between a `source_holon_type` and a `target_holon_type`. In general, relationships can be navigated in either direction (_from-source-to-target_ or _from-target-to-source_). However, navigation can be disallowed in one or the other direction (but not both). Note that since navigation is typically possible in either direction,  the choice of which Holon Type is designated "source" and which is "target" is rather arbitrary.
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/be8fe6b3-d37f-4e62-b764-56b062e61a75)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/70d91df0-fcdc-4efe-a6f4-3bbccad0c162)
 
 ### RelationshipRoles
 
