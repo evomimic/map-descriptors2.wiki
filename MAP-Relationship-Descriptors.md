@@ -4,37 +4,11 @@ _RelationshipDescriptors_ describe bi-directional relationships between a `sourc
 
 ![image](https://github.com/evomimic/map-descriptors2/assets/17620758/be8fe6b3-d37f-4e62-b764-56b062e61a75)
 
-
-```
-pub struct RelationshipDescriptor {
-     header: TypeHeader, // the type_name property within the header serves as the name for the relationship
-     source_holon_type: HolonReference, // reference to the Source Holon Type
-     target_holon_type: HolonReference, // reference to the Target Holon Type
-     forward_role: RelationshipRole, // from-source-to-target
-     inverse_role: RelationshipRole, // from-target-to-source
-}
-
-```
-
 ### RelationshipRoles
 
 A `RelationshipRole` describes one direction for a relationship. 
 
-```
-pub struct RelationshipRole { // describes one direction of its parent relationship
-     role_name, // the name for this direction of the relationship
-     navigation_is_allowed: bool // if true, navigation via this role is allowed
-     min_to_cardinality: Integer, //
-     max_to_cardinality: Integer,
-     deletion_semantic: DeletionSemantic,
-     offered_access_paths: Option<BTreeMap<String,AccessPathMap>>, // 
-     affinity: Integer, // how strong is the affinity of the from_holon to the to_holon (affects embedding)
-
-}
-
-```
-
-Each RelationshipRole is identified by a `role_name`.  RelationshipRole uses the terms _from_ and _to_. In the _forward_direction, _from_ refers to the relationship's `source_holon_type` and _to_ refers to the `target_holon_type`. In the inverse_direction, _from_ refers to the `target_holon_type` and _to_ refers to the `source_holon_type`.
+Each RelationshipRole is identified by a `role_name`.  `RelationshipRole` uses the terms _from_ and _to_. In the _forward_direction, _from_ refers to the relationship's `source_holon_type` and _to_ refers to the `target_holon_type`. In the inverse_direction, _from_ refers to the `target_holon_type` and _to_ refers to the `source_holon_type`.
 
 Cardinality constraints are defined from the perspective of a single _from-holon_.   
 * `min_to_cardinality` specifies a constraint on the minimum number of instances of the "to-holon" that are allowed for a single _from-holon_.
@@ -58,6 +32,5 @@ Those familiar with UML may be accustomed to using the terms, _Composition_, _Ag
 - Composite, `min_to_cardinality` >0, `deletion_semantic` = Propagate
 - Aggregation, `min_to_cardinality` >=0, `deletion_semantic` = Propagate | Block
 - Association, `min_to_cardinality` >=0, `deletion_semantic` = Allow
-
 
 
