@@ -1,3 +1,5 @@
 ## MAP Affordance Descriptors  
 
-Design for MAP Affordance Descriptors is TBD.
+_**This section is under construction**_
+
+
