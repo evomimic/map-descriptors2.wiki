@@ -20,21 +20,23 @@ _**How should we represent such references?**_
 
 ### Requirements
 1. _**Support local references**_ -- i.e., to holons that reside in the SAME DHT as the referring holon.
-1. _**Support foreign references**_ -- to holons that reside in a DIFFERENT DHT as the referring holon. Note that the different DHT does NOT necessarily imply different DNA. 
-1. _**Support direct relationship targets**_ in these cases the Holon Reference is stored within the Holon's Entry (not in a Link)
+1. _**Support external references**_ -- to holons that reside in a DIFFERENT DHT as the referring holon. Note that the different DHT does NOT necessarily imply different DNA. 
+1. _**Support direct relationship targets**_ -- in these cases the Holon Reference is stored within the Holon's Entry (not in a Link)
 1. _**Support SmartLink relationship targets**_ (i.e., SmartLinks) -- in these cases the Holon Reference is stored within a SmartLink.
 1. _**Support typed references**_ -- allow the expected type of the referenced holon to be specified to support (at least, run-time) type checking
 1. _**Support versioned references**_ -- where holons support semantic versioning, support the ability to update to new versions of holons per a _version_update_ policy.
-1. **_Supporting external references is a NON-REQUIREMENT_** -- i.e, references to objects that are NOT holons should be handled in an app-specific manner.
+1. _**Support foreign references**_ (FUTURE) -- to objects that reside in a different systems (i.e., outside the MAP). Note that the method for identifying such objects is specific to the foreign system being referenced. 
+
 
 ## Design Considerations
-
 
 #### Use ActionHash for Local References
 EntryHashes are not guaranteed to be unique.
 
-#### Use DnaHash + ActionHash for Foreign References
-Under the assumption that the `DnaHash` is different for each DHT, even they are clones. Then `DnaHash` can identify the specific DHT within which the `ActionHash` can be resolved. The method for discovering and connecting to foreign DHT's identified by their DnaHash is TBD.
+#### hrl's 
+In a DM with Guillem](https://discord.com/channels/@me/1022595018239778947/1158723310515933204), he discussed the use of _Holon Resource Locators" (hrl) to refer to objects in external DHT's. This concept was added to the [We app](https://github.com/lightningrodlabs/we/blob/1c7cdbd1bfcbe9d61949cff67d6d0f3d3a8d7a9d/ui/libs/we-applet/src/types.ts). Hrl's use a syntax similar to URL's: `hrl://DNAHASH/ANYDHTHASH`. In this design, ANYDHTHASH is the ActionHash or EntryHash of the external object and DNAHASH is the unique identifier for the DHT within which ANYDHTHASH can be resolved. In this design, hrl's are resolved on the client side via a [TypeScript service](https://github.com/lightningrodlabs/we/blob/1c7cdbd1bfcbe9d61949cff67d6d0f3d3a8d7a9d/ui/app/src/processes/hrl/locate-hrl.ts#L23). This assumes the client-side is maintaining a table of bindings to known DHT's -- i.e., the client-side is assuming the same responsibility for resolving hrl's that DNS plays when resolving URL's.
+
+In the MAP, HolonReferences need to be resolvable on the server-side. Thus, the DNS-like service needs to be maintained in the server (i.e., in a Rust Coordinator Zome). Thus, We-like hrl's are not directly applicable to the MAP.
 
 #### Versioned References
 
@@ -48,25 +50,60 @@ Automated version updates are likely to be a background task (their design is st
 
 Since all independent objects are stored as holons in the MAP, the generic HolonReference type defined above can suffice to refer to _any_ type of object. This is very simple and flexible, but could lead to various kinds of errors. For example, when referring to a shared PropertyDescriptor via HolonReference, what if the type of the referenced holon is not PropertyDescriptor. These problems are similar to the issues encountered with dynamically typed vs. statically type programming languages. The advantage of statically types languages is that they can detect errors of this type at compile time vs. run-time. However, given the dynamic nature of the MAP, compile-time checking is not really an option. We_could_ define typed references and then check for type compatibility upon assignment by retrieving the referenced object and comparing its type, but this adds complexity and overhead to the updating transaction. A better option may be to defer such checking to validation functions. This approach favors the optimistic assumption that most of the time, the correct assignment happens.
 
-Regardless of the timing and method of the type checking, the real question is whether the HolonReference should, itself, include a reference to HolonDescriptor that describes the type of Holon being referenced. Doing will give us freedom to experiment with different type-checking implementation strategies. Thus... for now, we will adopt the approach of referencing (via a url) the HolonDescriptor of the type expected by that reference.
+Regardless of the timing and method of the type checking, the real question is whether the HolonReference should, itself, include a reference to HolonDescriptor that describes the type of Holon being referenced. Doing will give us freedom to experiment with different type-checking implementation strategies. Thus... for now, we will adopt the approach of referencing (via a HolonReference) the HolonDescriptor of the type expected by that reference.
+
 
 ## Proposed Solution
+
+#### Use HolonProxy for External References
+
+A `HolonProxy` is a local Holon (i.e., local to a DHT) that serves as a proxy for an external holon (i.e., a holon in a different DHT) or even a foreign object (FUTURE). This allows the details of how to identify the external holon and/or foreign object to be abstracted into different `HolonProxy` types. 
+This allows all HolonReferences to be represented as a single ActionHash. For local holons, this is the `ActionHash` of the local holon itself. For external holons, this is the `ActionHash` of the `HolonProxy`. 
+
+TODO: determine how to deal with HolonProxies in SmartLinks. Link addresses for source and target can only be simple ActionHashes. The ActionHash of the HolonProxy could be used, but this means an additional retrieval on each de-reference. 
+
+The dht_id is used to identify the specific DHT within which the `ActionHash` can be resolved. TBD: Is `DnaHash` a valid way of identifying the DHT? This depends upon DnaHash being different for each DHT, even if they are clones. 
 Adopt the _Holochain Resource Locator_ (hrl) style of expressing foreign references: `hrl://DNAHASH/ANYDHTHASH`
 where,
-     `DNAHASH` is the identifier for the hApp,
-     `ANYDHTHASH` is the ActionHash within that happ for the desired object.
+     `DNAHASH` is the identifier for the DHT within which ANYDHTHASH can be resolved,
+     `ANYDHTHASH` is the ActionHash within that DHT for the desired object.
 
 ```
-pub struct Hrl {
-     happ_id : DnaHash,
-     id : ActionHash
+
+
+pub type HolonId: ActionHash;
+pub type DescriptorId: HolonReference; // where type of Holon referenced must be a MAP Descriptor
+
+pub enum HolonReference {
+     Local(LocalReference),
+     Proxy(HolonProxy),    
 }
 
-pub struct HolonReference {
-     id : Hrl,
-     descriptor : Hrl,
-    
+pub struct LocalHolonReference {
+     id: HolonId,
+     descriptor: DescriptorId, // specifying the type of Holon being referenced
 }
+
+pub struct HolonProxy {
+     space_id: HolonSpaceId, // local identifier for an external HolonSpace     
+     id : HolonId, // unique identifier for the Holon within that HolonSpace
+     descriptor: DescriptorId, // identifier
+}
+
+pub struct HolonProxy {
+     
+}
+```
+
+To resolve external references, the Holons zome will maintain a mapping service (analogous to DNS for URL's) that resolves 
+
+```
+pub struct HolonSpace {
+     local_id: HolonId, 
+     
+}
+
+
 ```
 
 ## Namespaces
