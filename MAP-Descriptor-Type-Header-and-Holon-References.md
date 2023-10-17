@@ -24,6 +24,7 @@ _**How should we represent such references?**_
 1. _**Support direct relationship targets**_ -- in these cases the Holon Reference is stored within the Holon's Entry (not in a Link)
 1. _**Support SmartLink relationship targets**_ (i.e., SmartLinks) -- in these cases the Holon Reference is stored within a SmartLink.
 1. _**Support typed references**_ -- allow the expected type of the referenced holon to be specified to support (at least, run-time) type checking
+1. _**Support OpenAPI-style type references**_ -- allow `AnyOf`, `OneOf` variants on expected types. For example, a PropertyDescriptor can be a `property_of` _AnyOf_(_HolonDescriptor_, _Composite ValueDescriptor_).
 1. _**Support versioned references**_ -- where holons support semantic versioning, support the ability to update to new versions of holons per a _version_update_ policy.
 1. _**Support foreign references**_ (FUTURE) -- to objects that reside in a different systems (i.e., outside the MAP). Note that the method for identifying such objects is specific to the foreign system being referenced. 
 
