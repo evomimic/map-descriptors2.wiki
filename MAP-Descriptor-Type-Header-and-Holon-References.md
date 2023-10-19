@@ -35,9 +35,24 @@ _**How should we represent such references?**_
 EntryHashes are not guaranteed to be unique.
 
 #### hrl's 
-In a DM with Guillem](https://discord.com/channels/@me/1022595018239778947/1158723310515933204), he discussed the use of _Holon Resource Locators" (hrl) to refer to objects in external DHT's. This concept was added to the [We app](https://github.com/lightningrodlabs/we/blob/1c7cdbd1bfcbe9d61949cff67d6d0f3d3a8d7a9d/ui/libs/we-applet/src/types.ts). Hrl's use a syntax similar to URL's: `hrl://DNAHASH/ANYDHTHASH`. In this design, ANYDHTHASH is the ActionHash or EntryHash of the external object and DNAHASH is the unique identifier for the DHT within which ANYDHTHASH can be resolved. In this design, hrl's are resolved on the client side via a [TypeScript service](https://github.com/lightningrodlabs/we/blob/1c7cdbd1bfcbe9d61949cff67d6d0f3d3a8d7a9d/ui/app/src/processes/hrl/locate-hrl.ts#L23). This assumes the client-side is maintaining a table of bindings to known DHT's -- i.e., the client-side is assuming the same responsibility for resolving hrl's that DNS plays when resolving URL's.
+In a [DM with Guillem](https://discord.com/channels/@me/1022595018239778947/1158723310515933204), he discussed the use of _Holon Resource Locators_ (hrl) to refer to objects in external DHT's. This concept was added to the [We app](https://github.com/lightningrodlabs/we/blob/1c7cdbd1bfcbe9d61949cff67d6d0f3d3a8d7a9d/ui/libs/we-applet/src/types.ts). Hrl's use a syntax similar to URL's: `hrl://DNAHASH/ANYDHTHASH`. In this design, ANYDHTHASH is the ActionHash or EntryHash of the external object and DNAHASH is the unique identifier for the DHT within which ANYDHTHASH can be resolved. In this design, hrl's are resolved on the client side via a [TypeScript service](https://github.com/lightningrodlabs/we/blob/1c7cdbd1bfcbe9d61949cff67d6d0f3d3a8d7a9d/ui/app/src/processes/hrl/locate-hrl.ts#L23). This assumes the client-side is maintaining a table of bindings to known DHT's -- i.e., the client-side is assuming the same responsibility for resolving hrl's that DNS plays when resolving URL's.
 
-In the MAP, HolonReferences need to be resolvable on the server-side. Thus, the DNS-like service needs to be maintained in the server (i.e., in a Rust Coordinator Zome). Thus, We-like hrl's are not directly applicable to the MAP.
+In the MAP, HolonReferences need to be resolvable on the server-side. Thus, the DNS-like service needs to be maintained in the server (i.e., in a Rust Coordinator Zome). Thus, _We-like_ hrl's are not directly applicable to the MAP.
+
+#### Typed References
+
+Since all independent objects are stored as holons in the MAP, the generic HolonReference type defined above can suffice to refer to _any_ type of object. This is very simple and flexible, but could lead to various kinds of errors. For example, when referring to a shared PropertyDescriptor via HolonReference, what if the type of the referenced holon is not PropertyDescriptor. These problems are similar to the issues encountered with dynamically typed vs. statically type programming languages. The advantage of statically types languages is that they can detect errors of this type at compile time vs. run-time. However, given the dynamic nature of the MAP, compile-time checking is not really an option. Run-time type checking for HolonReferences is the best we can do, but it seems desirable. 
+
+This means we need access to the intended HolonType for a HolonReference whenever values are assigned to that reference. A naive approach would be to have each HolonReference be self-describing by including an indication of its intended type. However, this is problematic:
+* it means every HolonReference, itself, needs to include a reference to the HolonDescriptor for its target type. This begs the question of how to represent the descriptor reference so as not to get caught in an infinite regress.
+* it costs storage by requiring space for the descriptor-reference in EVERY instance of HolonReference. 
+
+We avoid descriptor storage costs for ValueTypes by capturing the intended type of a property in its PropertyDescriptor -- i.e., at the descriptor-level instead of the instance-level. And it is important to note that HolonReferences always exist in some larger context, for example, as a _property_ of a Holon or as a way of representing a single-valued HolonRelationship. In the both cases, we have descriptors that could specify the intended type of the HolonReference. 
+
+
+We_could_ define typed references and then check for type compatibility upon assignment by retrieving the referenced object and comparing its type, but this adds complexity and overhead to the updating transaction. A better option may be to defer such checking to validation functions. This approach favors the optimistic assumption that most of the time, the correct assignment happens.
+
+Regardless of the timing and method of the type checking, the real question is whether the HolonReference should, itself, include a reference to the HolonDescriptor that describes the type of Holon being referenced. Doing so will give us freedom to experiment with different type-checking implementation strategies. Thus... for now, we will adopt the approach of referencing (via a HolonReference) the HolonDescriptor of the type expected by that reference.
 
 #### Versioned References
 
@@ -45,13 +60,9 @@ In the MAP, HolonReferences need to be resolvable on the server-side. Thus, the 
 
 It may make sense to store the `OriginalActionHash` as part of the `HolonReference`, but (I believe) the `OriginalActionHash` can always be determined from the Record the ActionHash references, so no need to store that in the reference either.
 
-Automated version updates are likely to be a background task (their design is still pending), so there doesn't seem to be any requirement related to versioning that affects the current structure of HolonReferences.
+Policies for governing version updates should be defined at the descriptor-level, not the instance-level. are likely to be a background task (their design is still pending), so there doesn't seem to be any requirement related to versioning that affects the current structure of HolonReferences.
 
-#### Typed References
 
-Since all independent objects are stored as holons in the MAP, the generic HolonReference type defined above can suffice to refer to _any_ type of object. This is very simple and flexible, but could lead to various kinds of errors. For example, when referring to a shared PropertyDescriptor via HolonReference, what if the type of the referenced holon is not PropertyDescriptor. These problems are similar to the issues encountered with dynamically typed vs. statically type programming languages. The advantage of statically types languages is that they can detect errors of this type at compile time vs. run-time. However, given the dynamic nature of the MAP, compile-time checking is not really an option. We_could_ define typed references and then check for type compatibility upon assignment by retrieving the referenced object and comparing its type, but this adds complexity and overhead to the updating transaction. A better option may be to defer such checking to validation functions. This approach favors the optimistic assumption that most of the time, the correct assignment happens.
-
-Regardless of the timing and method of the type checking, the real question is whether the HolonReference should, itself, include a reference to HolonDescriptor that describes the type of Holon being referenced. Doing will give us freedom to experiment with different type-checking implementation strategies. Thus... for now, we will adopt the approach of referencing (via a HolonReference) the HolonDescriptor of the type expected by that reference.
 
 
 ## Proposed Solution
