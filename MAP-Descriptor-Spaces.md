@@ -1,0 +1,3 @@
+The open ended nature of the MAP means that different groups can have different conceptions of how to define and structure MAP information. 
+
+A MAP _**DescriptorSpace**_ is a holon that contains a _set of Schemas_ that are stewarded by a _set of Agents_. Its elements (e.g., its HolonDescriptors, PropertyDescriptors, etc.) may depend upon Schema elements defined in a different space. In other words, a MAP schema element can contain references to other _local_ or _external_ schema elements.
