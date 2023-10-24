@@ -8,7 +8,7 @@ This page defines types that are common to multiple MAP Descriptor types: `TypeH
 ## TypeHeader
 
 All MAP Descriptors include a `TypeHeader`.  
-* name -- specifies the type name of this descriptor. This field comprises the PrimaryKey for MAP Descriptors (within a Namespace).
+* name -- specifies the type name of this descriptor. This field comprises the PrimaryKey for MAP Descriptors (within a Schema).
 * label -- specifies the human-readable name for this type. 
 * base_type -- the base_type determines how values for this descriptor will be stored
 * description -- provides a human-readable description of the type
