@@ -1,7 +1,9 @@
 
 This page defines types that are common to multiple MAP Descriptor types: `TypeHeaders` and `HolonReferences` 
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/28a04cc1-5ca1-4aaf-a20c-0f54720e0d36)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/c3f68825-edd5-4ee8-a4d7-4144f36175d2)
+
+## Schemas
 
 ## TypeHeader
 
