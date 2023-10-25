@@ -5,6 +5,10 @@ This page defines types that are common to multiple MAP Descriptor types: `TypeH
 
 ## Schemas
 
+Schema as EntryType and as a container and namespace for MAP Descriptors will be added to the prototype. Initial goal is for prototype to include just one schema in just one HolonSpace. However, this HolonSpace will be distinct from the HolonSpace used to store instances of these descriptors. In other words, we will have a Metaspace and a HolonSpace as two distinct apps (with different DHT's). Thus, the reference a holon has to its descriptor will be an external reference. So this is sufficient to prove many aspects of HolonSpaces and external references.
+
+Once the initial milestone has been reached, we can explore multiple schemas in one metaspace and multiple imetaspaces.
+
 ## TypeHeader
 
 All MAP Descriptors include a `TypeHeader`.  
