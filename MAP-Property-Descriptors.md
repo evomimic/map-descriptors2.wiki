@@ -1,16 +1,21 @@
-# MAP Property Descriptors 
+# MAP Value and Property Descriptors 
 
-MAP Property Descriptors allow descriptions to be defined for various types of values. Property values can not exist independently of some containing Holon. The proof of concept starts with a modest set of value types, but adding new value types should be fairly straightforward. 
+MAP Value Descriptors allow descriptions to be defined for various types of values.Values cannot exist independently of some containing Holon. The proof of concept starts with a modest set of value types, but adding new value types should be fairly straightforward. 
 
-## Property Descriptors Data Model
+## Value Descriptors Data Model
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/3dc1bcaa-ffb6-4b28-b325-5e0ac2d3f51f)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/1298f2de-dca3-4c82-a805-cdb908044a6b)
 
-`PropertyDescriptors` have the standard `TypeHeaders` shared by all MAP Descriptors. The `PropertyDescriptorDetails` enum defines the set of value types supported and enables different metadata to be defined for each value type. For example, String `PropertyDescriptors` can have a minimum and maximum length. Integers can have minimum and maximum values.  
+
+`ValueDescriptors` have the standard `TypeHeaders` shared by all MAP Descriptors. The `ValueType` enum specifies the subset of BaseTypes that are considered ValueTypes.
+
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/92cd5a21-c28c-4dd3-934c-0cef39ade108)
+
+The `ValueDescriptorDetails` enum allows different metadata to be defined for each value type. For example, String `ValueDescriptors` can have a minimum and maximum length. Integers can have minimum and maximum values.  The variants in ValueDescriptorDetails should match the variants defined in the ValueType enum.  
 
 ### Property Descriptor Map and Usages
 
-While `PropertyDescriptors` define the characteristics of a value type, a `PropertyDescriptorMap` allows a set of named properties based on those value types to be defined. The PropertyDescriptorMap maps _property names_ to `PropertyDescriptorUsages`. The PropertyDescriptorUsage allows additional characteristics of the property to be defined. This is best explained by an example. Imagine a PropertyDescriptor defined an _**Age**_ property type. A Person may have _current_age_ and _retirement_age_ properties. Each of those properties constitutes a _usage_ of the _Age_ property type. The PropertyDescriptorUsage allows additional characteristics to be defined for a property. This could include, for example, a description of what _current_age_ means and what _retirement_age_ means. The PropertyDescriptorUsage could also define a human-readable label for that property that could be displayed as part of the human experience.
+While `ValueDescriptors` define the characteristics of a value type, PropertyDescriptors define properties (of HolonTypes or Composites) that reference those value types. rMap` allows a set of named properties based on those value types to be defined. The PropertyDescriptorMap maps _property names_ to `PropertyDescriptorUsages`. The PropertyDescriptorUsage allows additional characteristics of the property to be defined. This is best explained by an example. Imagine a PropertyDescriptor defined an _**Age**_ property type. A Person may have _current_age_ and _retirement_age_ properties. Each of those properties constitutes a _usage_ of the _Age_ property type. The PropertyDescriptorUsage allows additional characteristics to be defined for a property. This could include, for example, a description of what _current_age_ means and what _retirement_age_ means. The PropertyDescriptorUsage could also define a human-readable label for that property that could be displayed as part of the human experience.
 
 
 The UML diagram shown above depicts two two capabilities introduced in a recent cycle in our Proof of Concept prototyping efforts:
