@@ -4,7 +4,7 @@ _RelationshipDescriptors_ describe uni-directional relationships between a `sour
 
 ![image](https://github.com/evomimic/map-descriptors2/assets/17620758/1e8b12f1-a505-4d66-8769-7a77e6f278f1)
 
-An alternative design was considered and discarded as described in [Design Spike: Descriptor Re-Factor (Issue #37)](https://github.com/evomimic/map-descriptors2/issues/37).  
+An alternative design based on _bi-directional RelationshipDescriptors_ was considered and discarded as described in [Design Spike: Descriptor Re-Factor (Issue #37)](https://github.com/evomimic/map-descriptors2/issues/37).  
 
 Cardinality constraints are defined from the perspective of a single _source-holon_.   
 * `min_target_cardinality` specifies a constraint on the **_minimum_** number of instances of the "target-holon" that are allowed for a single _source-holon_.
