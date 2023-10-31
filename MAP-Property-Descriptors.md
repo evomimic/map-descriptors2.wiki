@@ -2,7 +2,7 @@
 
 MAP Value Descriptors allow descriptions to be defined for various types of values.Values cannot exist independently of some containing Holon. The proof of concept starts with a modest set of value types, but adding new value types should be fairly straightforward. 
 
-## Value Descriptors Data Model
+## Data Model
 
 ![image](https://github.com/evomimic/map-descriptors2/assets/17620758/1298f2de-dca3-4c82-a805-cdb908044a6b)
 
