@@ -8,8 +8,6 @@ MAP Value Descriptors allow descriptions to be defined for various types of valu
 
 `ValueDescriptors` have the standard `TypeHeaders` shared by all MAP Descriptors. The `ValueType` enum specifies the subset of BaseTypes that are considered ValueTypes.
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/92cd5a21-c28c-4dd3-934c-0cef39ade108)
-
 The `ValueDescriptorDetails` enum allows different metadata to be defined for each value type. For example, String `ValueDescriptors` can have a minimum and maximum length. Integers can have minimum and maximum values.  The variants in `ValueDescriptorDetails` should match the variants defined in the `ValueType` enum. 
 
 _**Composite**_ ValueDescriptors can, themselves, have properties. Thus, Composite ValueDescriptors allow nested structures to be defined. 
