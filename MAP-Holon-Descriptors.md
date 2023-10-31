@@ -1,6 +1,7 @@
 ## MAP Holon Descriptors  
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/4f7863ef-77b7-4795-b02a-f6e083a80349)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/1c743c77-c92a-45c4-b6d9-c3d521523912)
+
 
 HolonDescriptors include a [TypeHeader](https://github.com/evomimic/map-descriptors2/wiki/MAP-Descriptor-Namespaces-and-TypeHeader) that stores fields that are common to all MAP Descriptors. They also include a `property_descriptor_map` that specifies the set of properties provided by this Holon Type. See [PropertyDescriptorMap](https://github.com/evomimic/map-descriptors2/wiki/MAP-Property-Descriptors#property-descriptor-map-and-usages). 
 
