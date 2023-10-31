@@ -4,7 +4,7 @@ MAP Value Descriptors allow descriptions to be defined for various types of valu
 
 ## Data Model
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/1298f2de-dca3-4c82-a805-cdb908044a6b)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/1ed6b6e8-21ae-4986-bbee-c21c05c13882)
 
 `ValueDescriptors` have the standard `TypeHeaders` shared by all MAP Descriptors. The `ValueType` enum specifies the subset of BaseTypes that are considered ValueTypes.
 
