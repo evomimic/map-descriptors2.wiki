@@ -17,9 +17,12 @@ The _**EnumDescriptor**_ is used to specify the metadata for MAP Enum value type
 
 ### Property Descriptor Map and Usages
 
-While `ValueDescriptors` define the characteristics of a value type, PropertyDescriptors define properties (of HolonTypes or Composites) that reference those value types. The PropertyDescriptor's header specifies the name, label and description for that property type. The value_type relationship specifies the ValueType for instances of that Property. rMap` allows a set of named properties based on those value types to be defined. 
+While `ValueDescriptors` define the characteristics of a value type, PropertyDescriptors define usages of those value types by holon types. As an example, imagine a ValueDescriptor that defines an _**Age**_ value type whose BaseType is Integer, with min_value of 0 and max_value of 120, say. A Person holon may have _current_age_ and _retirement_age_ properties. Each of those properties references _Age_ as its value_type. The PropertyDescriptor's header specifies the name, label and description for that property type. The value_type relationship specifies the ValueType for instances of that Property. 
 
-As an example, imagine a ValueDescriptor that defines an _**Age**_ value type whose BaseType is Integer, with min_value of 0 and max_value of 120, say. A Person may have _current_age_ and _retirement_age_ properties. Each of those properties references _Age_ as its value_type. 
+### Dedicated vs. Shared Value Types
+Earlier in the prototype (see [Shared or Dedicated Property Descriptors](https://github.com/evomimic/map-proto1/wiki/Shared-or-Dedicated-Property-Descriptors) we explored the concept of dedicated value types (which, at that time were rather confusingly called PropertyTypes). At that time, we implemented support for both. However, support for Dedicated PropertyTypes is being dropped for now until we understand the requirements better. Suppose we wanted to restrict retirement_age to  minimum value of, say, 30. This could be done by defining a new value type: _RetirementAge_ OR by allowing a property to override the min/max values of its value type. 
+
+
 
 
 
