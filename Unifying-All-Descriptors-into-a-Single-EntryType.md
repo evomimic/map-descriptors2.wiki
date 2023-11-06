@@ -4,7 +4,7 @@ The current MAP Descriptors design includes separate EntryTypes for HolonDescrip
 
 ![image](https://github.com/evomimic/map-descriptors2/assets/17620758/99adcfc9-7099-428a-9d78-b3e120f1d8c4)
 
-In this approach, the _TypeDescriptor_ is represented via an enum, with variants for each type of descriptor. On of those variants is the ValueTypeDescriptor which, itself, is an enum. By including the `header` in each descriptor type, they can each stand on their own, independently. This allows references to these descriptors to be specifically typed to take advantage of Rust type checking.  
+In this approach, the _TypeDescriptor_ is represented via an enum, with variants for each type of descriptor. One of those variants is the ValueTypeDescriptor which, itself, is an enum. By including the `header` in each descriptor type, they can each stand on their own, independently. This allows references to these descriptors to be specifically typed to take advantage of Rust type checking.  
 
 ## Schema and References
 
