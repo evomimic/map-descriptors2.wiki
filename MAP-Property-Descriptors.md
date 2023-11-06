@@ -1,19 +1,11 @@
 # MAP Value and Property Descriptors 
 
-MAP Value Descriptors allow descriptions to be defined for various types of values.Values cannot exist independently of some containing Holon. The proof of concept starts with a modest set of value types, but adding new value types should be fairly straightforward. 
+MAP Value Descriptors allow descriptions to be defined for various types of values. Values cannot exist independently of some containing Holon. The proof of concept starts with a modest set of value types, but adding new value types should be fairly straightforward. 
 
 ## Data Model
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/1ed6b6e8-21ae-4986-bbee-c21c05c13882)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/af87f7db-7ee4-4770-b7b4-031a1d52ef8c)
 
-`ValueDescriptors` have the standard `TypeHeaders` shared by all MAP Descriptors. The `ValueType` enum specifies the subset of BaseTypes that are considered ValueTypes.
-
-The `ValueDescriptorDetails` enum allows different metadata to be defined for each value type. For example, String `ValueDescriptors` can have a minimum and maximum length. Integers can have minimum and maximum values.  The variants in `ValueDescriptorDetails` should match the variants defined in the `ValueType` enum. 
-
-_**Composite**_ ValueDescriptors can, themselves, have properties. Thus, Composite ValueDescriptors allow nested structures to be defined. 
-
-
-The _**EnumDescriptor**_ is used to specify the metadata for MAP Enum value types. The variant list contains the list of variants for this Enum. Each variant has a name, a human-readable label, a human-readable description and, optionally, a variant_value. The value of an instance of an Enum depends upon which EnumVariant is selected. If the selected variant's variant_value is defined (i.e., it has Some ValueType), then the actual value for that variant is an instance of that ValueType. Otherwise, the actual value of the variant its variant_name String. 
 
 ### Property Descriptor Map and Usages
 
