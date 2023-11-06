@@ -2,12 +2,16 @@
 
 MAP Value Descriptors allow descriptions to be defined for various types of values. Values cannot exist independently of some containing Holon. The proof of concept starts with a modest set of value types, but adding new value types should be fairly straightforward. 
 
-## Data Model
+## Value Descriptors
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/af87f7db-7ee4-4770-b7b4-031a1d52ef8c)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/cf68b8cb-5962-4a0f-9516-553460f7f05b)
 
+**_NOTE: Support for Composite ValueTypes is being dropped from the prototype. Composite structures will be represented as Holons (described by HolonDescriptors). _**
 
 ### Property Descriptor Map and Usages
+
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/d07168af-daf6-4e44-b212-2ba36a733b39)
+
 
 While `ValueDescriptors` define the characteristics of a value type, PropertyDescriptors define usages of those value types by holon types. As an example, imagine a ValueDescriptor that defines an _**Age**_ value type whose BaseType is Integer, with min_value of 0 and max_value of 120, say. A Person holon may have _current_age_ and _retirement_age_ properties. Each of those properties references _Age_ as its value_type. The PropertyDescriptor's header specifies the name, label and description for that property type. The value_type relationship specifies the ValueType for instances of that Property. 
 
