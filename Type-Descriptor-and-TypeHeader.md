@@ -7,6 +7,7 @@ In this approach, the _TypeDescriptor_ is represented via an enum, with variants
 ## TypeHeader
 
 All MAP Descriptors include a `TypeHeader`.  
+* schema -- a reference to the Schema that owns this TypeDescriptor
 * type_name -- specifies the type name of this descriptor. This field comprises the PrimaryKey for MAP Descriptors (within a Schema).
 * label -- specifies the human-readable name for this type. 
 * base_type -- the base_type determines how values for this descriptor will be stored
