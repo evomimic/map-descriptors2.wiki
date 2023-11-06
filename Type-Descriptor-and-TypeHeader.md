@@ -4,4 +4,15 @@ All type descriptors are unified in a single **_TypeDescriptor_** EntryType. Thi
 
 In this approach, the _TypeDescriptor_ is represented via an enum, with variants for each type of descriptor. One of those variants is the _ValueTypeDescriptor_ which, itself, is an enum. By including the `header` in each descriptor type, they can each stand on their own, independently. This allows references to these descriptors to be specifically typed to take advantage of Rust type checking. 
 
+## TypeHeader
+
+All MAP Descriptors include a `TypeHeader`.  
+* type_name -- specifies the type name of this descriptor. This field comprises the PrimaryKey for MAP Descriptors (within a Schema).
+* label -- specifies the human-readable name for this type. 
+* base_type -- the base_type determines how values for this descriptor will be stored
+* description -- provides a human-readable description of the type
+* version -- specifies the SemanticVersion of this instance of the MAP Descriptor
+* is_dependent -- specifies whether instances of this type can be independently identified and stored
+
+
  
