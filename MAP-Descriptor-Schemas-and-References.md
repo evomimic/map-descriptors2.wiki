@@ -1,13 +1,18 @@
 
-This page defines types that are common to multiple MAP Descriptor types: `TypeHeaders` and `HolonReferences` 
+This page defines the Schema EntryType as well as common ways to reference descriptors and schemas. 
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/c3f68825-edd5-4ee8-a4d7-4144f36175d2)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/3d41f03a-b772-4344-bd23-90f99bc3fdce)
 
-## Schemas
+## Schema
 
-Schema as EntryType and as a container and namespace for MAP Descriptors will be added to the prototype. Initial goal is for prototype to include just one schema in just one HolonSpace. However, this HolonSpace will be distinct from the HolonSpace used to store instances of these descriptors. In other words, we will have a Metaspace and a HolonSpace as two distinct apps (with different DHT's). Thus, the reference a holon has to its descriptor will be an external reference. So this is sufficient to prove many aspects of HolonSpaces and external references.
+Schema as EntryType and as a container and namespace for MAP Descriptors will be added to the prototype. Initial goal is for the prototype to include just one schema in just one HolonSpace. However, this HolonSpace will be distinct from the HolonSpace used to store instances of these descriptors. In other words, we will have a Metaspace and a HolonSpace as two distinct apps (with different DHT's). Thus, the reference a holon has to its descriptor will be an external reference. This is sufficient to prove many aspects of HolonSpaces and external references.
 
 Once the initial milestone has been reached, we can explore multiple schemas in one metaspace and multiple imetaspaces.
+
+## DescriptorReference
+
+## SchemaReference
+
 
 ## TypeHeader
 
