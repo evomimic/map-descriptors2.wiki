@@ -2,7 +2,7 @@
 
 _RelationshipDescriptors_ describe uni-directional relationships between a `source_holon_type` and a `target_holon_type`. In general, relationships can be navigated in either direction (_from-source-to-target_ or _from-target-to-source_). Each navigable direction requires its own RelationshipDescriptor. An `inverse_of` reference in both descriptors allows them to reference each other. 
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/f344951c-9b1c-428b-ae27-681505c003fb)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/cccc92a7-939f-4c3d-b186-8e8a1af378aa)
 
 An alternative design based on _bi-directional RelationshipDescriptors_ was considered and discarded as described in [Design Spike: Descriptor Re-Factor (Issue #37)](https://github.com/evomimic/map-descriptors2/issues/37).  
 
