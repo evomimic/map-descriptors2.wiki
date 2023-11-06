@@ -9,19 +9,18 @@ Schema as EntryType and as a container and namespace for MAP Descriptors will be
 
 Once the initial milestone has been reached, we can explore multiple schemas in one metaspace and multiple imetaspaces.
 
+The set of descriptors in a Schema is represented as a BTreeMap, with the type_name of the TypeDescriptor as the key. This allows quick lookup by name.
+
 ## DescriptorReference
+
+This is a rename from HolonReference and to bring it into closer alignment with the MAP Holons design, but not conflicting with its naming. Initially, only LocalDescriptorReferences will be implemented, but the design is easily extensible for external references once HolonSpaces have been implemented in the Holons Zome. In addition to the id (DescriptorId is a type alias for Actionhash), the LocalDescriptorReference allows the referenced TypeDescriptor to be cached. This offers somewhat comparable behavior to what we had initially implemented for Dedicated descriptors, but without the added complexity.
+
+NOTE: Only "shared" ValueDescriptors will be supported in the proposed design.
 
 ## SchemaReference
 
+The Schema EntryType has a multi-valued link from Schema to TypeDescriptor
 
-## TypeHeader
 
-All MAP Descriptors include a `TypeHeader`.  
-* name -- specifies the type name of this descriptor. This field comprises the PrimaryKey for MAP Descriptors (within a Schema).
-* label -- specifies the human-readable name for this type. 
-* base_type -- the base_type determines how values for this descriptor will be stored
-* description -- provides a human-readable description of the type
-* version -- specifies the SemanticVersion of this instance of the MAP Descriptor
-* is_dependent -- specifies whether instances of this type can be independently identified and stored
 
 
