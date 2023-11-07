@@ -1,12 +1,12 @@
 # MAP Value and Property Descriptors 
 
-MAP Value Descriptors allow descriptions to be defined for various types of values. Values cannot exist independently of some containing Holon. The proof of concept starts with a modest set of value types, but adding new value types should be fairly straightforward. 
+MAP Value Descriptors enable metadata to be specified for various types of values. Values cannot exist independently of some containing Holon. The proof of concept starts with a modest set of value types, but adding new value types should be fairly straightforward. 
 
 ## Value Descriptors
 
 ![image](https://github.com/evomimic/map-descriptors2/assets/17620758/cf68b8cb-5962-4a0f-9516-553460f7f05b)
 
-**_NOTE: Support for Composite ValueTypes is being dropped from the prototype. Composite structures will be represented as Holons (described by HolonDescriptors). _**
+**_NOTE: Support for Composite ValueTypes is being dropped from the prototype. Composite structures will be represented as Holons (described by HolonDescriptors)._**
 
 ### Property Descriptor Map and Usages
 
