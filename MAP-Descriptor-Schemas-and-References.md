@@ -1,7 +1,7 @@
 
 This page defines the Schema EntryType as well as common ways to reference descriptors and schemas. 
 
-![image](https://github.com/evomimic/map-descriptors2/assets/17620758/3d41f03a-b772-4344-bd23-90f99bc3fdce)
+![image](https://github.com/evomimic/map-descriptors2/assets/17620758/d3603ab9-307c-4708-9e41-a5d001e238af)
 
 ## Schema
 
