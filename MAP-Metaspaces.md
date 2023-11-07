@@ -1,6 +1,6 @@
-The open ended nature of the MAP means that different groups can have different conceptions of how to define and structure MAP information. Eventually (post-L1), a MAP _Metaspace_ will be an _**AgentSpace**_ that is devoted to managing MAP Descriptors. 
+The open ended nature of the MAP means that different groups can have different conceptions of how to define and structure MAP information. Eventually (post-L1), a MAP _Metaspace_ will be an _**AgentSpace**_ that is devoted to managing _MAP Descriptors_. 
 
-In the L0 prototype, each MAP _**Metaspace**_ will be represented as a [HolonSpace](https://github.com/evomimic/map-holons/wiki/Map-Holon-Spaces). It is a distinct DHT that offers a _set of Schemas_ each containing MAP Descriptors.
+In the L0 prototype, each MAP _**Metaspace**_ will be represented as a [HolonSpace](https://github.com/evomimic/map-holons/wiki/Map-Holon-Spaces). It is a distinct DHT that offers a _set of Schemas_ each containing _MAP Descriptors_.
 
 Initially, the prototype will just include a single _Metaspace_.
 
